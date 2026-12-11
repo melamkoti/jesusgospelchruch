@@ -1,4 +1,5 @@
-import { MapPin, Phone, Mail, Facebook, Instagram, Youtube } from 'lucide-react';
+import { MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
+import { contact, tel } from '../data/site';
 
 export default function Footer() {
   return (
@@ -28,15 +29,22 @@ export default function Footer() {
           <div>
             <h3 className="font-serif text-xl font-bold mb-5 border-l-4 border-jgm-red pl-3">Contact Us</h3>
             <div className="space-y-4 text-white/85">
+              <p className="font-semibold text-white">{contact.bishop}</p>
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-jgm-sky shrink-0 mt-0.5" />
-                <p>MPPW School near, Machavaram, Guntur, AP 522435</p>
+                <p>
+                  {contact.addressLines.map((l) => (
+                    <span key={l} className="block">{l}</span>
+                  ))}
+                </p>
               </div>
-              <a href="tel:+919866237573" className="flex items-center gap-3 hover:text-jgm-gold">
-                <Phone className="h-5 w-5 text-jgm-sky" /> +91 98662 37573
-              </a>
-              <a href="mailto:info@jesusgospelchurch.com" className="flex items-center gap-3 hover:text-jgm-gold">
-                <Mail className="h-5 w-5 text-jgm-sky" /> info@jesusgospelchurch.com
+              {contact.phones.map((p) => (
+                <a key={p} href={tel(p)} className="flex items-center gap-3 hover:text-jgm-gold">
+                  <Phone className="h-5 w-5 text-jgm-sky" /> {p}
+                </a>
+              ))}
+              <a href={`mailto:${contact.email}`} className="flex items-center gap-3 hover:text-jgm-gold">
+                <Mail className="h-5 w-5 text-jgm-sky" /> {contact.email}
               </a>
             </div>
           </div>
@@ -45,10 +53,12 @@ export default function Footer() {
             <h3 className="font-serif text-xl font-bold mb-5 border-l-4 border-jgm-gold pl-3">Quick Links</h3>
             <ul className="space-y-2 text-white/85">
               {[
-                ['#home', 'Home'],
-                ['#branches', 'Branches'],
+                ['#about', 'Our Bishop'],
+                ['#branches', 'Service Timings'],
+                ['#achievements', 'Ministry Milestones'],
                 ['#gallery', 'Gallery'],
-                ['#events', 'Events'],
+                ['#events', 'Prayer Meetings & Calendar'],
+                ['#construction', 'Church Construction'],
                 ['#support', 'Support the Ministry'],
               ].map(([href, label]) => (
                 <li key={href}>
@@ -62,16 +72,21 @@ export default function Footer() {
 
           <div>
             <h3 className="font-serif text-xl font-bold mb-5 border-l-4 border-jgm-sky pl-3">Connect With Us</h3>
-            <div className="flex gap-3">
-              {[Facebook, Instagram, Youtube].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="h-11 w-11 grid place-items-center rounded-full bg-white/10 hover:bg-jgm-red hover:-translate-y-1 transition-all"
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
-              ))}
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={`https://wa.me/${contact.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 font-semibold text-white hover:-translate-y-0.5 transition-transform"
+              >
+                <MessageCircle className="h-5 w-5" /> WhatsApp
+              </a>
+              <a
+                href={tel(contact.phones[0])}
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 font-semibold hover:bg-jgm-red transition-colors"
+              >
+                <Phone className="h-5 w-5" /> Call
+              </a>
             </div>
             <p className="mt-6 font-serif italic text-white/70">
               “Go ye into all the world, and preach the gospel to every creature.”

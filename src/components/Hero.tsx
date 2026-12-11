@@ -1,36 +1,7 @@
-import { QRCodeSVG } from 'qrcode.react';
-import { MapPin, Globe2, HeartHandshake } from 'lucide-react';
-import SeniorPastor from '../assets/senior-pastor.jpg';
-import AssociatePastor from '../assets/associate-pastor.jpg';
-import SectionHeading from './SectionHeading';
+import { MapPin, Globe2, HeartHandshake, Clock, Church, Phone } from 'lucide-react';
+import { contact, tel } from '../data/site';
 
 export default function Hero() {
-  const pastors = [
-    {
-      name: 'Rev. Peram Sundharao',
-      role: 'Senior Pastor',
-      image: SeniorPastor,
-    },
-    {
-      name: 'Rev. Peram Mery',
-      role: 'Associate Pastor',
-      image: AssociatePastor,
-    },
-  ];
-
-  const paymentMethods = [
-    {
-      name: 'Church Offering',
-      qrCode: 'https://example.com/church-offering',
-      description: 'For regular tithes and offerings',
-    },
-    {
-      name: 'Building Fund',
-      qrCode: 'https://example.com/building-fund',
-      description: 'Support our church building projects',
-    },
-  ];
-
   return (
     <>
       {/* ---------- Hero banner ---------- */}
@@ -59,6 +30,8 @@ export default function Hero() {
               <p className="mt-2 text-sm uppercase tracking-[0.3em] text-white/60">Eternal Life</p>
             </div>
 
+            <p className="mt-5 font-telugu text-xl text-jgm-gold">జీసస్ గాస్పెల్ చర్చ్ · మాచవరం</p>
+
             <p className="mt-6 text-lg sm:text-xl text-white/85 max-w-xl mx-auto lg:mx-0">
               Join us in worship, fellowship, and spiritual growth. One family, many branches,
               one message of hope.
@@ -66,7 +39,7 @@ export default function Hero() {
 
             <div className="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start">
               <a href="#branches" className="btn-primary">
-                <MapPin className="h-5 w-5" /> Find Your Nearest Branch
+                <MapPin className="h-5 w-5" /> Service Timings
               </a>
               <a href="#support" className="btn-outline">
                 <HeartHandshake className="h-5 w-5" /> Support the Ministry
@@ -105,60 +78,31 @@ export default function Hero() {
           </p>
           <p className="mt-4 font-semibold tracking-widest text-jgm-red">— JOHN 3:16</p>
         </div>
-      </section>
 
-      {/* ---------- Pastors + Support ---------- */}
-      <section id="support" className="bg-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16">
-            <div>
-              <SectionHeading eyebrow="Shepherds" title="Our Pastors" />
-              <div className="grid sm:grid-cols-2 gap-6">
-                {pastors.map((pastor) => (
-                  <div
-                    key={pastor.name}
-                    className="group relative text-center bg-white rounded-3xl border border-slate-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all p-6 overflow-hidden"
-                  >
-                    <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-r from-jgm-blue to-jgm-sky" />
-                    <div className="relative mx-auto w-40 h-40 rounded-full p-1 bg-gradient-to-br from-jgm-red via-jgm-gold to-jgm-red mb-4">
-                      <div className="w-full h-full overflow-hidden rounded-full border-4 border-white">
-                        <img
-                          src={pastor.image}
-                          alt={pastor.name}
-                          loading="lazy"
-                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
-                        />
-                      </div>
-                    </div>
-                    <h3 className="font-serif text-lg font-bold text-jgm-navy">{pastor.name}</h3>
-                    <p className="inline-block mt-2 px-4 py-1 text-sm font-semibold text-white bg-jgm-red rounded-full">
-                      {pastor.role}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <SectionHeading eyebrow="Give" title="Support Our Ministry" />
-              <div className="grid sm:grid-cols-2 gap-6">
-                {paymentMethods.map((method) => (
-                  <div
-                    key={method.name}
-                    className="text-center p-6 rounded-3xl bg-jgm-cream border-t-4 border-jgm-sky shadow-lg hover:shadow-2xl transition-shadow"
-                  >
-                    <h3 className="font-serif text-lg font-bold text-jgm-navy mb-4">{method.name}</h3>
-                    <div className="inline-flex p-3 bg-white rounded-2xl shadow ring-2 ring-jgm-red/20 mb-4">
-                      <QRCodeSVG value={method.qrCode} size={128} fgColor="#0A2342" />
-                    </div>
-                    <p className="text-sm text-slate-600">{method.description}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+        {/* Quick facts for first-time visitors */}
+        <div className="max-w-5xl mx-auto px-4 mt-10 grid sm:grid-cols-3 gap-4">
+          {[
+            { icon: Clock, label: 'Sunday Worship', value: '9:30 AM · Machavaram', href: '#branches' },
+            { icon: Church, label: 'Our Churches', value: '5 branches in Palnadu', href: '#branches' },
+            { icon: Phone, label: 'Prayer Requests', value: contact.phones[0], href: tel(contact.phones[0]) },
+          ].map(({ icon: Icon, label, value, href }) => (
+            <a
+              key={label}
+              href={href}
+              className="flex items-center gap-4 rounded-2xl bg-white px-5 py-4 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all"
+            >
+              <span className="h-12 w-12 shrink-0 grid place-items-center rounded-full bg-jgm-red/10 text-jgm-red">
+                <Icon className="h-6 w-6" />
+              </span>
+              <span className="text-left">
+                <span className="block text-xs uppercase tracking-wider text-slate-500">{label}</span>
+                <span className="block font-semibold text-jgm-navy">{value}</span>
+              </span>
+            </a>
+          ))}
         </div>
       </section>
+
     </>
   );
 }

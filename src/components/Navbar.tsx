@@ -3,9 +3,12 @@ import { useEffect, useState } from 'react';
 
 const links = [
   { href: '#home', label: 'Home' },
-  { href: '#branches', label: 'Branches' },
+  { href: '#about', label: 'Bishop' },
+  { href: '#branches', label: 'Timings' },
+  { href: '#achievements', label: 'Achievements' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#events', label: 'Events' },
+  { href: '#construction', label: 'Construction' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -61,24 +64,27 @@ export default function Navbar() {
             </div>
           </a>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden xl:flex items-center">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className={`relative px-4 py-2 font-medium transition-colors after:absolute after:left-4 after:right-4 after:-bottom-0.5 after:h-0.5 after:bg-jgm-red after:scale-x-0 hover:after:scale-x-100 after:transition-transform ${
+                className={`relative px-3 py-2 text-[15px] font-medium transition-colors after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-0.5 after:bg-jgm-red after:scale-x-0 hover:after:scale-x-100 after:transition-transform ${
                   scrolled ? 'text-jgm-navy hover:text-jgm-red' : 'text-white hover:text-jgm-gold'
                 }`}
               >
                 {l.label}
               </a>
             ))}
+            <a href="#support" className="ml-2 rounded-full bg-jgm-red px-4 py-2 text-sm font-semibold text-white shadow hover:bg-jgm-red-dark">
+              Give
+            </a>
           </div>
 
           <button
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
-            className={`md:hidden p-2 rounded-md ${scrolled || isOpen ? 'text-jgm-navy' : 'text-white'}`}
+            className={`xl:hidden p-2 rounded-md ${scrolled || isOpen ? 'text-jgm-navy' : 'text-white'}`}
           >
             {isOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
           </button>
@@ -86,7 +92,7 @@ export default function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden border-t border-slate-100 px-4 pb-4">
+        <div className="xl:hidden border-t border-slate-100 px-4 pb-4 max-h-[calc(100vh-6rem)] overflow-y-auto">
           {links.map((l) => (
             <a
               key={l.href}
@@ -97,6 +103,13 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
+          <a
+            href="#support"
+            onClick={() => setIsOpen(false)}
+            className="mt-3 block rounded-full bg-jgm-red px-4 py-3 text-center font-semibold text-white"
+          >
+            Give / Support the Ministry
+          </a>
         </div>
       )}
     </nav>
