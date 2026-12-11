@@ -2,60 +2,90 @@ import { MapPin, Phone, Mail, Facebook, Instagram, Youtube } from 'lucide-react'
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-gray-900 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-3 gap-8">
+    <footer id="contact" className="relative bg-jgm-navy text-white overflow-hidden">
+      <div className="absolute inset-0 globe-grid opacity-60" />
+      <div className="flex h-1.5 relative">
+        <span className="flex-1 bg-jgm-red" />
+        <span className="flex-1 bg-jgm-gold" />
+        <span className="flex-1 bg-jgm-green" />
+        <span className="flex-1 bg-jgm-sky" />
+        <span className="flex-1 bg-jgm-blue" />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
-            <h3 className="text-xl font-semibold mb-4">Contact Us</h3>
-            <div className="space-y-3">
-              <div className="flex items-center">
-                <MapPin className="h-5 w-5 mr-2 text-purple-400" />
-                <p>mppw school near, Machavaram Guntur, AP 522435</p>
+            <div className="flex items-center gap-3">
+              <img src="/jgm-logo.jpg" alt="JGM logo" className="h-16 w-16 rounded-full ring-4 ring-white/90 object-cover" />
+              <div>
+                <p className="font-serif text-xl font-extrabold text-white">Jesus Gospel</p>
+                <p className="font-serif text-xl font-extrabold text-jgm-red">Ministries</p>
               </div>
-              <div className="flex items-center">
-                <Phone className="h-5 w-5 mr-2 text-purple-400" />
-                <p>+ 91 9866237573</p>
+            </div>
+            <span className="ribbon font-telugu text-lg mt-5">నిత్యజీవము</span>
+          </div>
+
+          <div>
+            <h3 className="font-serif text-xl font-bold mb-5 border-l-4 border-jgm-red pl-3">Contact Us</h3>
+            <div className="space-y-4 text-white/85">
+              <div className="flex items-start gap-3">
+                <MapPin className="h-5 w-5 text-jgm-sky shrink-0 mt-0.5" />
+                <p>MPPW School near, Machavaram, Guntur, AP 522435</p>
               </div>
-              <div className="flex items-center">
-                <Mail className="h-5 w-5 mr-2 text-purple-400" />
-                <p>info@jesusgospelchurch.com</p>
-              </div>
+              <a href="tel:+919866237573" className="flex items-center gap-3 hover:text-jgm-gold">
+                <Phone className="h-5 w-5 text-jgm-sky" /> +91 98662 37573
+              </a>
+              <a href="mailto:info@jesusgospelchurch.com" className="flex items-center gap-3 hover:text-jgm-gold">
+                <Mail className="h-5 w-5 text-jgm-sky" /> info@jesusgospelchurch.com
+              </a>
             </div>
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li><a href="#about" className="hover:text-purple-400">About Us</a></li>
-              <li><a href="#services" className="hover:text-purple-400">Service Times</a></li>
-              <li><a href="#events" className="hover:text-purple-400">Events</a></li>
-              <li><a href="#" className="hover:text-purple-400">Ministries</a></li>
+            <h3 className="font-serif text-xl font-bold mb-5 border-l-4 border-jgm-gold pl-3">Quick Links</h3>
+            <ul className="space-y-2 text-white/85">
+              {[
+                ['#home', 'Home'],
+                ['#branches', 'Branches'],
+                ['#gallery', 'Gallery'],
+                ['#events', 'Events'],
+                ['#support', 'Support the Ministry'],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <a href={href} className="hover:text-jgm-gold hover:pl-1 transition-all">
+                    ✝ {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Connect With Us</h3>
-            <div className="flex space-x-4">
-              <a href="#" className="hover:text-purple-400">
-                <Facebook className="h-6 w-6" />
-              </a>
-              <a href="#" className="hover:text-purple-400">
-                <Instagram className="h-6 w-6" />
-              </a>
-              <a href="#" className="hover:text-purple-400">
-                <Youtube className="h-6 w-6" />
-              </a>
+            <h3 className="font-serif text-xl font-bold mb-5 border-l-4 border-jgm-sky pl-3">Connect With Us</h3>
+            <div className="flex gap-3">
+              {[Facebook, Instagram, Youtube].map((Icon, i) => (
+                <a
+                  key={i}
+                  href="#"
+                  className="h-11 w-11 grid place-items-center rounded-full bg-white/10 hover:bg-jgm-red hover:-translate-y-1 transition-all"
+                >
+                  <Icon className="h-5 w-5" />
+                </a>
+              ))}
             </div>
+            <p className="mt-6 font-serif italic text-white/70">
+              “Go ye into all the world, and preach the gospel to every creature.”
+              <span className="block not-italic text-sm text-jgm-gold mt-1">— Mark 16:15</span>
+            </p>
           </div>
         </div>
 
-        <footer className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
-  <p>&copy; 2025 Jesus Gospel Church. All rights reserved.</p>
-  <p>
-    Website designed by <span className="font-semibold text-white">Melam Koti</span>
-  </p>
-</footer>
-
+        <div className="border-t border-white/10 mt-12 pt-8 text-center text-sm text-white/60 space-y-1">
+          <p>&copy; {new Date().getFullYear()} Jesus Gospel Ministries. All rights reserved.</p>
+          <p>
+            Website designed by <span className="font-semibold text-white">Melam Koti</span>
+          </p>
+        </div>
       </div>
     </footer>
   );
