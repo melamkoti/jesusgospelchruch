@@ -58,7 +58,6 @@ export default function Footer() {
                 ['#achievements', 'Ministry Milestones'],
                 ['#gallery', 'Gallery'],
                 ['#events', 'Prayer Meetings & Calendar'],
-                ['#construction', 'Church Construction'],
                 ['#support', 'Support the Ministry'],
               ].map(([href, label]) => (
                 <li key={href}>

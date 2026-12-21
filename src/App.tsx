@@ -1,11 +1,10 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
+import BishopIntro from './components/BishopIntro';
 import Branches from './components/Branches';
 import Achievements from './components/Achievements';
 import PhotoGallery from './components/PhotoGallery';
 import Events from './components/Events';
-import Construction from './components/Construction';
 import Support from './components/Support';
 import Footer from './components/Footer';
 
@@ -14,12 +13,11 @@ function App() {
     <div className="min-h-screen">
       <Navbar />
       <Hero />
-      <About />
+      <BishopIntro />
       <Branches />
       <Achievements />
       <PhotoGallery />
       <Events />
-      <Construction />
       <Support />
       <Footer />
     </div>
