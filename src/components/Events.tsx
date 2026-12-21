@@ -35,22 +35,23 @@ export default function UpcomingMeetings() {
   if (now) list.sort((a, b) => (a.next as Date).getTime() - (b.next as Date).getTime());
 
   return (
-    <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+    <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-5">
       {list.map((m, i) => (
         <article
           key={m.branch.slug}
-          className={`relative bg-white border rounded-[4px] p-5 ${now && i === 0 ? 'border-jgm-red border-t-4' : 'border-jgm-rule'}`}
+          className={`relative flex gap-4 sm:block bg-white border rounded-[4px] p-4 sm:p-5 ${now && i === 0 ? 'border-jgm-red border-l-4 sm:border-l sm:border-t-4' : 'border-jgm-rule'}`}
         >
           {now && i === 0 && (
             <span className="absolute top-4 right-4 text-[11px] font-semibold uppercase tracking-wider text-jgm-red">Next</span>
           )}
-          <div className={`${m.accent} border-b border-jgm-rule pb-3`}>
-            <div className="text-4xl font-serif font-bold leading-none">{m.day}</div>
-            <div className="text-xs font-semibold uppercase tracking-wider mt-1.5 text-slate-500">
+          <div className={`${m.accent} w-16 shrink-0 border-r border-jgm-rule pr-4 sm:w-auto sm:border-r-0 sm:pr-0 sm:border-b sm:pb-3`}>
+            <div className="text-3xl sm:text-4xl font-serif font-bold leading-none">{m.day}</div>
+            <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider mt-1.5 text-slate-500">
               {m.next ? m.next.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : 'Monthly'}
             </div>
           </div>
-          <h3 className="mt-4 font-serif text-lg font-bold text-jgm-navy">{m.name}</h3>
+          <div className="min-w-0 flex-1">
+          <h3 className="sm:mt-4 pr-10 sm:pr-0 font-serif text-lg font-bold leading-snug text-jgm-navy">{m.name}</h3>
           <p className="font-telugu text-sm text-slate-500">{m.te}</p>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600">
             <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
@@ -63,8 +64,9 @@ export default function UpcomingMeetings() {
             {m.next ? `${m.next.toLocaleDateString('en-IN', { weekday: 'short' })}, ` : ''}
             {m.time}
           </p>
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-jgm-red min-h-[1rem]">{m.next && now ? daysUntil(m.next, now) : ''}</p>
+          <p className="mt-2 sm:mt-3 text-xs font-semibold uppercase tracking-wider text-jgm-red sm:min-h-[1rem]">{m.next && now ? daysUntil(m.next, now) : ''}</p>
           <p className="text-xs text-slate-500">Every month on the {m.day}th</p>
+          </div>
         </article>
       ))}
     </div>

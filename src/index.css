@@ -108,6 +108,29 @@ h3 {
     display: none;
   }
 
+  /* Phones: turn a card grid into a sideways swipe row, with the next card peeking in.
+     From 640px up the element's own grid classes take over again. */
+  @media (max-width: 639px) {
+    .m-carousel {
+      display: flex !important;
+      gap: 0.875rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.25rem;
+      margin-inline: -1.25rem;
+      padding: 0 1.25rem 0.75rem;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .m-carousel::-webkit-scrollbar {
+      display: none;
+    }
+    .m-carousel > * {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+    }
+  }
+
   /* Text links inside body copy */
   .prose-link {
     color: var(--jgm-red);

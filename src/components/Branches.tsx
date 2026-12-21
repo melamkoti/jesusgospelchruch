@@ -5,7 +5,7 @@ import { mapsLink } from '../seo/schema';
 /** Compact branch cards: Sunday worship time, address and links to the branch page and map. */
 export default function BranchCards({ showWelcome = true }: { showWelcome?: boolean }) {
   return (
-    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="m-carousel grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {branches.map((branch, index) => {
         const worship = branch.meetings[0];
         const weekly = branch.meetings.length - 1;
@@ -27,10 +27,10 @@ export default function BranchCards({ showWelcome = true }: { showWelcome?: bool
               <p className="font-telugu text-base text-white/80">{branch.te}</p>
               <p className="mt-4 flex items-center gap-2 border-t border-white/20 pt-3">
                 <Clock className="h-4 w-4 shrink-0 text-white/70" aria-hidden="true" />
-                <span className="font-semibold">
+                <span className="font-semibold whitespace-nowrap">
                   {worship.when}, {worship.time}
                 </span>
-                <span className="text-sm text-white/70">· {worship.name}</span>
+                <span className="hidden sm:inline text-sm text-white/70">· {worship.name}</span>
               </p>
             </header>
 

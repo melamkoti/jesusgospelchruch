@@ -11,7 +11,7 @@ export default function Achievements({ limit }: { limit?: number }) {
 
   return (
     <>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="m-carousel grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {list.map((m) => (
           <article key={m.id} className="group bg-white border border-jgm-rule rounded-[4px] overflow-hidden flex flex-col">
             <button

@@ -57,7 +57,7 @@ export default function Support() {
             </div>
 
             <p className="mt-6 font-serif italic text-slate-600">
-              “God loveth a cheerful giver.” <span className="not-italic text-jgm-red font-semibold">2 Corinthians 9:7</span>
+              “God loveth a cheerful giver.” <span className="block mt-1 not-italic text-sm text-jgm-red font-semibold">2 Corinthians 9:7</span>
             </p>
           </div>
         </div>

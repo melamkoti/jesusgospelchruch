@@ -3,7 +3,7 @@ import PageHeader, { type Crumb } from '../components/PageHeader';
 import Section from '../components/Section';
 import PhotoGrid from '../components/PhotoGrid';
 import Img from '../components/Img';
-import { bishopPortrait, associatePastor, milestones, contact, tel, branches, branchUrl } from '../data/site';
+import { bishopPortrait, associatePastor, milestones, contact, tel, branches, branchUrl, familyPhotos } from '../data/site';
 
 const roles = [
   { icon: Church, label: 'Senior Pastor', detail: 'Jesus Gospel Church, Machavaram and branches' },
@@ -25,8 +25,8 @@ export default function BishopPage({ crumbs }: { crumbs: Crumb[] }) {
       <Section>
         <div className="grid lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-12 items-start">
           <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute inset-x-4 bottom-0 top-20 bg-jgm-cream border border-jgm-rule" aria-hidden="true" />
-            <Img photo={bishopPortrait} sizes="380px" priority className="relative mx-auto h-[30rem] sm:h-[34rem] w-auto" />
+            <div className="absolute inset-x-4 bottom-0 top-14 sm:top-20 bg-jgm-cream border border-jgm-rule" aria-hidden="true" />
+            <Img photo={bishopPortrait} sizes="380px" priority className="relative mx-auto h-[22rem] sm:h-[34rem] w-auto" />
           </div>
 
           <div>
@@ -102,6 +102,10 @@ export default function BishopPage({ crumbs }: { crumbs: Crumb[] }) {
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section id="family" eyebrow="కుటుంబం" title="The bishop’s family" subtitle="Tap a photo to enlarge it.">
+        <PhotoGrid photos={familyPhotos} />
       </Section>
 
       <Section narrow>

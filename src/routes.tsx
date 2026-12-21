@@ -118,7 +118,6 @@ export const routes: Route[] = [
     priority: 0.8,
     schema: () => [
       ...branches.flatMap((b) => b.meetings.filter((m) => m.monthDay).map((m) => S.meetingEvent(b, m))),
-      S.videoObject(worshipVideos[1]),
       ...eventVideos.map(S.videoObject),
     ],
     render: (c) => <EventsPage crumbs={c} />,

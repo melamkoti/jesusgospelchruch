@@ -3,7 +3,7 @@ import Section from '../components/Section';
 import UpcomingMeetings from '../components/Events';
 import PhotoGrid from '../components/PhotoGrid';
 import VideoGrid from '../components/VideoGrid';
-import { celebrationPhotos, newsPhotos, resources, milestones, worshipVideos, eventVideos, feastWorshipPhotos, semiChristmasPhotos, riverPhoto } from '../data/site';
+import { celebrationPhotos, newsPhotos, resources, milestones, eventVideos, feastWorshipPhotos, semiChristmasPhotos, riverPhoto } from '../data/site';
 
 const gospelMeetingPhotos = milestones.find((m) => m.id === 'outreach')!.photos.slice(1);
 const feastPhotos = [celebrationPhotos[0], celebrationPhotos[3], celebrationPhotos[6], ...newsPhotos];
@@ -59,7 +59,7 @@ export default function EventsPage({ crumbs }: { crumbs: Crumb[] }) {
         <h3 className="mt-14 mb-6 font-serif text-2xl font-bold text-jgm-navy">Worship at the feast</h3>
         <PhotoGrid photos={feastWorshipPhotos} />
         <div className="mt-8 max-w-3xl">
-          <VideoGrid videos={[vid('feast-of-tabernacles')]} />
+          <VideoGrid videos={[vid('feast-of-tabernacles-womens')]} />
         </div>
       </Section>
 
@@ -69,7 +69,7 @@ export default function EventsPage({ crumbs }: { crumbs: Crumb[] }) {
         </p>
         <PhotoGrid photos={christmasPhotos} dark />
         <div className="mt-10">
-          <VideoGrid videos={[vid('christmas-night-worship'), worshipVideos[1], vid('night-worship-with-candles')]} dark />
+          <VideoGrid videos={[vid('christmas-night-worship'), vid('night-worship-with-candles')]} dark />
         </div>
 
         <h3 className="mt-14 mb-2 font-serif text-2xl font-bold text-white">Semi-Christmas <span className="font-telugu text-lg font-normal text-jgm-gold">సెమి క్రిస్మస్</span></h3>

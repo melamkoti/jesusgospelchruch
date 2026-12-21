@@ -7,8 +7,8 @@ export default function Footer() {
     <footer className="bg-jgm-navy text-white border-t-4 border-jgm-red">
 
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-14">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10">
-          <div>
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-10">
+          <div className="col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3">
               <Img photo={logo} alt="Jesus Gospel Ministries logo" sizes="64px" className="h-14 w-14 rounded-full object-cover bg-white" />
               <div>
@@ -22,7 +22,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50 mb-4">Contact Us</h2>
             <address className="not-italic space-y-3 text-[15px] text-white/75">
               <p className="font-semibold text-white">{contact.bishop}</p>
@@ -47,7 +47,7 @@ export default function Footer() {
 
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50 mb-4">Quick Links</h2>
-            <ul className="space-y-2 text-[15px] text-white/75">
+            <ul className="space-y-2.5 text-[15px] text-white/75">
               {[
                 ['/about/', 'About Jesus Gospel Ministries'],
                 ['/bishop-peram-sundara-rao/', 'Bishop Peram Sundara Rao'],
@@ -69,7 +69,7 @@ export default function Footer() {
 
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50 mb-4">Our Churches</h2>
-            <ul className="space-y-2 text-[15px] text-white/75">
+            <ul className="space-y-2.5 text-[15px] text-white/75">
               {branches.map((b) => (
                 <li key={b.slug}>
                   <a href={branchUrl(b)} className="hover:text-white hover:underline underline-offset-2">
@@ -80,7 +80,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50 mb-4">Connect With Us</h2>
             <div className="flex flex-wrap gap-3">
               <a

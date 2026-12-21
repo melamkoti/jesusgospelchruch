@@ -19,11 +19,11 @@ export default function BishopIntro() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 items-center">
           {/* Portrait */}
           <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute inset-x-4 bottom-0 top-20 bg-jgm-cream border border-jgm-rule" aria-hidden="true" />
+            <div className="absolute inset-x-4 bottom-0 top-14 sm:top-20 bg-jgm-cream border border-jgm-rule" aria-hidden="true" />
             <Img
               photo={bishopPortrait}
               sizes="380px"
-              className="relative mx-auto h-[30rem] sm:h-[34rem] w-auto"
+              className="relative mx-auto h-[22rem] sm:h-[34rem] w-auto"
             />
             <p className="relative border-t-2 border-jgm-red bg-jgm-paper pt-2 text-center text-sm font-semibold uppercase tracking-[0.14em] text-jgm-navy">
               Senior Pastor
