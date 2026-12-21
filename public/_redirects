@@ -1,0 +1,11 @@
+# Netlify / Cloudflare Pages
+# Canonical host: https://jesusgospelministries.in (no www)
+https://www.jesusgospelministries.in/*  https://jesusgospelministries.in/:splat  301!
+http://jesusgospelministries.in/*       https://jesusgospelministries.in/:splat  301!
+/index.html                             /                                        301
+/home                                   /                                        301
+/about                                  /about/                                  301
+/branches                               /branches/                               301
+/events                                 /events/                                 301
+/gallery                                /gallery/                                301
+/contact                                /contact/                                301

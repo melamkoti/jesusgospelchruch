@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Download, X } from 'lucide-react';
-import type { Photo } from '../data/site';
+import { altOf, type Photo } from '../data/site';
+import { largeSrc } from '../lib/images';
 
 type Props = {
   photos: Photo[];
@@ -62,7 +63,7 @@ export default function Lightbox({ photos, index, onClose, allowDownload }: Prop
             href={photo.src}
             download
             aria-label="Download"
-            className="h-11 w-11 grid place-items-center rounded-full bg-white/10 text-white hover:bg-jgm-blue"
+            className="h-11 w-11 grid place-items-center rounded-[3px] bg-white/10 text-white hover:bg-white/25"
           >
             <Download className="h-5 w-5" />
           </a>
@@ -70,7 +71,7 @@ export default function Lightbox({ photos, index, onClose, allowDownload }: Prop
         <button
           aria-label="Close"
           onClick={onClose}
-          className="h-11 w-11 grid place-items-center rounded-full bg-white/10 text-white hover:bg-jgm-red"
+          className="h-11 w-11 grid place-items-center rounded-[3px] bg-white/10 text-white hover:bg-white/25"
         >
           <X className="h-6 w-6" />
         </button>
@@ -83,7 +84,7 @@ export default function Lightbox({ photos, index, onClose, allowDownload }: Prop
             e.stopPropagation();
             step(-1);
           }}
-          className="hidden sm:grid absolute left-4 h-12 w-12 place-items-center rounded-full bg-white/10 text-white hover:bg-jgm-red"
+          className="hidden sm:grid absolute left-4 h-12 w-12 place-items-center rounded-[3px] bg-white/10 text-white hover:bg-white/25"
         >
           <ChevronLeft className="h-7 w-7" />
         </button>
@@ -92,13 +93,13 @@ export default function Lightbox({ photos, index, onClose, allowDownload }: Prop
       <figure className="max-w-6xl w-full text-center" onClick={(e) => e.stopPropagation()}>
         <img
           key={photo.src}
-          src={photo.src}
-          alt={photo.title}
-          className="mx-auto max-h-[78vh] w-auto rounded-xl shadow-2xl"
+          src={largeSrc(photo.src)}
+          alt={altOf(photo)}
+          className="mx-auto max-h-[78vh] w-auto "
         />
         <figcaption className="mt-4 text-white">
           <p className="font-serif text-lg sm:text-xl font-bold">{photo.title}</p>
-          {photo.caption && <p className="text-jgm-sky text-sm">{photo.caption}</p>}
+          {photo.caption && <p className="text-white/60 text-sm">{photo.caption}</p>}
           {count > 1 && (
             <p className="text-white/50 text-xs mt-1">
               {current + 1} / {count}
@@ -115,7 +116,7 @@ export default function Lightbox({ photos, index, onClose, allowDownload }: Prop
             e.stopPropagation();
             step(1);
           }}
-          className="hidden sm:grid absolute right-4 h-12 w-12 place-items-center rounded-full bg-white/10 text-white hover:bg-jgm-red"
+          className="hidden sm:grid absolute right-4 h-12 w-12 place-items-center rounded-[3px] bg-white/10 text-white hover:bg-white/25"
         >
           <ChevronRight className="h-7 w-7" />
         </button>
