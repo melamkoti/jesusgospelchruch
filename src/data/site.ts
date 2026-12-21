@@ -99,6 +99,18 @@ export const feastWorshipPhotos = [
   img('celebrations/feast-of-tabernacles-pastors-in-prayer', 'Pastors in prayer', 'On the feast stage', 'Pastors praying together on the Feast of Tabernacles stage'),
   img('celebrations/feast-of-tabernacles-prayer-hut-women-2', 'Before the prayer hut', 'Feast of Tabernacles'),
   img('celebrations/feast-of-tabernacles-sisters-singing', 'Sisters lead a song', 'Feast of Tabernacles'),
+  img('celebrations/feast-of-tabernacles-choir-on-stage', 'The choir on the feast stage', 'Feast of Tabernacles', 'Church choir in pink singing on the decorated Feast of Tabernacles stage'),
+  img('celebrations/feast-of-tabernacles-prayer-hut-women-3', 'Women of the church with their Bibles', 'At the prayer hut'),
+];
+
+/** Bishop Peram Sundara Rao’s family, as shared by the church. */
+export const familyPhotos = [
+  img('family/bishop-peram-sundara-rao-family', 'Bishop Peram Sundara Rao’s family', undefined, 'Bishop Peram Sundara Rao seated with his wife, surrounded by their family'),
+  img('family/bishop-and-wife-loving-grandparents', 'Loving grandparents', 'Bishop Peram Sundara Rao and his wife', 'Bishop Peram Sundara Rao and his wife in a framed “Loving Grandparents” portrait'),
+  img('family/graduation-day-class-of-2026-1', 'Graduation day', 'Commencement, class of 2026', 'Family celebrating a graduate with flowers at a commencement service, class of 2026'),
+  img('family/family-portrait', 'Family portrait'),
+  img('family/graduation-day-class-of-2026-2', 'Graduation day', 'Commencement, class of 2026', 'Graduate holding a bouquet between two elders at a commencement service'),
+  img('family/family-moment', 'A family moment', undefined, 'Smiling family selfie on a terrace'),
 ];
 
 /** Semi-Christmas (సెమి క్రిస్మస్): honouring elders and members of the church. */
@@ -358,7 +370,6 @@ export const milestones: Milestone[] = [
     photos: [
       img('achievements/award-of-appreciation-1', 'Award of appreciation', 'Honoured for service in the ministry'),
       img('achievements/award-of-appreciation-2', 'Award of appreciation', 'With fellow ministers'),
-      img('achievements/award-of-appreciation-3', 'Award of appreciation', 'Honoured for service in the ministry'),
       img('achievements/award-of-appreciation-4', 'Award of appreciation', 'With fellow ministers'),
       img('achievements/certificate-of-honour-ceremony', 'Honour ceremony', 'Receiving a certificate of honour'),
     ],
@@ -443,7 +454,6 @@ export const eventVideos: Video[] = [
 
 export const worshipVideos: Video[] = [
   video('sunday-worship-service-jesus-gospel-church', 'Sunday worship service', 'Pastors leading prayer and worship during a Sunday service at Jesus Gospel Church.', 848, 478, 38),
-  video('candlelight-worship-service', 'Candlelight worship service', 'The congregation holding candles during an evening worship service of Jesus Gospel Church.', 848, 478, 18),
 ];
 
 /* ------------------------------------------------------------------ */
@@ -484,8 +494,6 @@ export const galleryCategories: GalleryCategory[] = [
     photos: [
       img('youth/youth-fellowship-group-photo', 'Youth fellowship'),
       img('youth/youth-fellowship-with-pastors', 'Youth fellowship with the pastors'),
-      img('youth/youth-fellowship-celebration', 'Youth fellowship'),
-      img('youth/youth-fellowship-with-pastors-2', 'Youth fellowship with the pastors'),
       img('youth/youth-christmas-new-year-group', 'Youth at Christmas & New Year', 'With a mother of the church', 'Young men of Jesus Gospel Church gathered on the Christmas and New Year stage'),
     ],
   },
@@ -520,6 +528,7 @@ export const galleryCategories: GalleryCategory[] = [
       img('meetings/ministers-fellowship-meeting', 'Ministers’ fellowship meeting'),
     ],
   },
+  { id: 'family', label: 'Family', photos: familyPhotos },
   { id: 'achievements', label: 'Achievements', photos: milestones.flatMap((m) => m.photos).filter((p, i, a) => a.indexOf(p) === i) },
   { id: 'construction', label: 'Construction', photos: constructionPhotos },
 ];

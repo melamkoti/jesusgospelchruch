@@ -180,14 +180,6 @@
    1600
   ]
  },
- "/images/achievements/award-of-appreciation-3.jpg": {
-  "w": 900,
-  "h": 1600,
-  "webp": [
-   480,
-   900
-  ]
- },
  "/images/achievements/award-of-appreciation-4.jpg": {
   "w": 1600,
   "h": 900,
@@ -444,6 +436,15 @@
    1594
   ]
  },
+ "/images/celebrations/feast-of-tabernacles-choir-on-stage.jpg": {
+  "w": 1280,
+  "h": 714,
+  "webp": [
+   480,
+   960,
+   1280
+  ]
+ },
  "/images/celebrations/feast-of-tabernacles-choir-singing.jpg": {
   "w": 1280,
   "h": 960,
@@ -499,6 +500,15 @@
   ]
  },
  "/images/celebrations/feast-of-tabernacles-prayer-hut-women-2.jpg": {
+  "w": 1280,
+  "h": 720,
+  "webp": [
+   480,
+   960,
+   1280
+  ]
+ },
+ "/images/celebrations/feast-of-tabernacles-prayer-hut-women-3.jpg": {
   "w": 1280,
   "h": 720,
   "webp": [
@@ -685,6 +695,56 @@
    480,
    960,
    1600
+  ]
+ },
+ "/images/family/bishop-and-wife-loving-grandparents.jpg": {
+  "w": 1145,
+  "h": 1374,
+  "webp": [
+   480,
+   960,
+   1145
+  ]
+ },
+ "/images/family/bishop-peram-sundara-rao-family.jpg": {
+  "w": 1536,
+  "h": 1024,
+  "webp": [
+   480,
+   960,
+   1536
+  ]
+ },
+ "/images/family/family-moment.jpg": {
+  "w": 960,
+  "h": 1280,
+  "webp": [
+   480,
+   960
+  ]
+ },
+ "/images/family/family-portrait.jpg": {
+  "w": 646,
+  "h": 760,
+  "webp": [
+   480,
+   646
+  ]
+ },
+ "/images/family/graduation-day-class-of-2026-1.jpg": {
+  "w": 780,
+  "h": 1040,
+  "webp": [
+   480,
+   780
+  ]
+ },
+ "/images/family/graduation-day-class-of-2026-2.jpg": {
+  "w": 597,
+  "h": 1280,
+  "webp": [
+   480,
+   597
   ]
  },
  "/images/fellowship/church-family-gathering.jpg": {
@@ -935,14 +995,6 @@
    848
   ]
  },
- "/images/videos/candlelight-worship-service-poster.jpg": {
-  "w": 848,
-  "h": 478,
-  "webp": [
-   480,
-   848
-  ]
- },
  "/images/videos/christmas-night-worship-poster.jpg": {
   "w": 848,
   "h": 480,
@@ -1083,25 +1135,7 @@
    1080
   ]
  },
- "/images/youth/youth-fellowship-celebration.jpg": {
-  "w": 1280,
-  "h": 960,
-  "webp": [
-   480,
-   960,
-   1280
-  ]
- },
  "/images/youth/youth-fellowship-group-photo.jpg": {
-  "w": 1280,
-  "h": 960,
-  "webp": [
-   480,
-   960,
-   1280
-  ]
- },
- "/images/youth/youth-fellowship-with-pastors-2.jpg": {
   "w": 1280,
   "h": 960,
   "webp": [

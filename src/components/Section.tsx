@@ -14,7 +14,7 @@ type Props = {
 export default function Section({ id, eyebrow, title, subtitle, tone = 'white', children, narrow }: Props) {
   const bg = tone === 'dark' ? 'bg-jgm-navy' : tone === 'cream' ? 'bg-jgm-cream' : 'bg-jgm-paper';
   return (
-    <section id={id} className={`py-14 sm:py-20 ${bg}`}>
+    <section id={id} className={`py-12 sm:py-20 ${bg}`}>
       <div className={`mx-auto px-5 sm:px-6 lg:px-8 ${narrow ? 'max-w-4xl' : 'max-w-6xl'}`}>
         {title && <SectionHeading eyebrow={eyebrow ?? ''} title={title} subtitle={subtitle} light={tone === 'dark'} />}
         {children}

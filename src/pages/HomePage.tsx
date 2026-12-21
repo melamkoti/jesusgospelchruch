@@ -6,10 +6,10 @@ import Achievements from '../components/Achievements';
 import PhotoGrid from '../components/PhotoGrid';
 import Support from '../components/Support';
 import Section, { MoreLink } from '../components/Section';
-import { worshipPhotos, celebrationPhotos, galleryCategories, constructionPhotos } from '../data/site';
+import { worshipPhotos, celebrationPhotos, galleryCategories, constructionPhotos, feastWorshipPhotos } from '../data/site';
 
 const galleryTeaser = [
-  worshipPhotos[0],
+  feastWorshipPhotos[1], // the hero already shows worshipPhotos[0]
   celebrationPhotos[0],
   galleryCategories[2].photos[1],
   worshipPhotos[2],

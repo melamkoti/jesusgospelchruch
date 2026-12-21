@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import MobileActions from './components/MobileActions';
 import { findRoute, crumbsFor } from './routes';
 
 export default function App({ path }: { path: string }) {
@@ -12,10 +13,11 @@ export default function App({ path }: { path: string }) {
   }, [route]);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen pb-[calc(3.5rem+env(safe-area-inset-bottom))] sm:pb-0">
       <Navbar path={route.path} />
       <main id="main" data-route={route.path}>{route.render(crumbsFor(route))}</main>
       <Footer />
+      <MobileActions />
     </div>
   );
 }
