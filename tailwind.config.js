@@ -4,33 +4,43 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Palette taken from the JGM logo
+        // Palette taken from the JGM logo, muted slightly for print-like pages
         jgm: {
-          red: '#D3141C', // "JGM" lettering
-          'red-dark': '#A00C12',
-          blue: '#1D6FB8', // globe ocean
-          sky: '#2CB5E8', // tagline ribbon
-          navy: '#0A2342', // deep globe shadow
-          gold: '#F6B91A', // map highlights
-          green: '#3E9B3A', // land
-          cream: '#FFF8EC',
+          red: '#B3121A', // "JGM" lettering
+          'red-dark': '#8A0D13',
+          blue: '#1C5C99', // globe ocean
+          sky: '#7FB8D9', // tagline ribbon (softened)
+          navy: '#14213D', // ink
+          gold: '#C9952B', // map highlights (antique)
+          green: '#3F6B35', // land
+          cream: '#F6F1E7', // paper
+          paper: '#FBF8F2',
+          rule: '#E3DACB', // hairline borders on paper
         },
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'Times New Roman', 'serif'],
-        sans: ['Poppins', 'system-ui', 'sans-serif'],
+        serif: ['"Libre Caslon Text"', 'Georgia', 'Times New Roman', 'serif'],
+        sans: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
         telugu: ['"Noto Sans Telugu"', 'sans-serif'],
       },
-      keyframes: {
-        'spin-slow': { to: { transform: 'rotate(360deg)' } },
-        float: {
-          '0%,100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-12px)' },
-        },
+      // Keep corners modest: big pill/blob radii read as template-made
+      borderRadius: {
+        xl: '0.375rem',
+        '2xl': '0.375rem',
+        '3xl': '0.5rem',
       },
-      animation: {
-        'spin-slow': 'spin-slow 60s linear infinite',
-        float: 'float 6s ease-in-out infinite',
+      // Flat, close shadows instead of large soft glows
+      boxShadow: {
+        sm: '0 1px 0 rgba(20,33,61,0.06)',
+        DEFAULT: '0 1px 2px rgba(20,33,61,0.08)',
+        md: '0 1px 2px rgba(20,33,61,0.08)',
+        lg: '0 2px 4px rgba(20,33,61,0.08)',
+        xl: '0 2px 6px rgba(20,33,61,0.10)',
+        '2xl': '0 3px 8px rgba(20,33,61,0.12)',
+      },
+      fontWeight: {
+        extrabold: '700',
+        black: '700',
       },
     },
   },

@@ -5,23 +5,26 @@ type Props = {
   light?: boolean;
 };
 
+/** Left-aligned heading with the intro set to the right on wide screens, over a hairline rule. */
 export default function SectionHeading({ eyebrow, title, subtitle, light }: Props) {
   return (
-    <div className="text-center mb-14">
-      <span className="eyebrow" style={light ? { color: "var(--jgm-sky)" } : undefined}>
-        <span className="h-px w-8 bg-current" />
-        {eyebrow}
-        <span className="h-px w-8 bg-current" />
-      </span>
-      <h2 className={`section-title mt-3 ${light ? 'text-white' : ''}`}>{title}</h2>
-      {/* Cross divider in logo colours */}
-      <div className="flex items-center justify-center gap-3 mt-4">
-        <span className="h-1 w-12 rounded-full bg-jgm-sky" />
-        <span className="text-jgm-red text-2xl font-serif font-black leading-none">✝</span>
-        <span className="h-1 w-12 rounded-full bg-jgm-gold" />
+    <div
+      className={`mb-10 pb-6 border-b md:flex md:items-end md:justify-between md:gap-12 ${
+        light ? 'border-white/15' : 'border-jgm-rule'
+      }`}
+    >
+      <div>
+        {eyebrow && (
+          <span className="eyebrow" style={light ? { color: 'var(--jgm-gold)' } : undefined}>
+            {eyebrow}
+          </span>
+        )}
+        <h2 className={`section-title mt-2 ${light ? '!text-white' : ''}`}>{title}</h2>
       </div>
       {subtitle && (
-        <p className={`mt-4 max-w-2xl mx-auto ${light ? 'text-white/80' : 'text-slate-600'}`}>{subtitle}</p>
+        <p className={`mt-3 md:mt-0 md:max-w-md md:text-right text-[15px] leading-relaxed ${light ? 'text-white/70' : 'text-slate-600'}`}>
+          {subtitle}
+        </p>
       )}
     </div>
   );

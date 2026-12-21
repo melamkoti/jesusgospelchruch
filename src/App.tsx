@@ -1,29 +1,21 @@
+import { useEffect } from 'react';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Branches from './components/Branches';
-import Achievements from './components/Achievements';
-import PhotoGallery from './components/PhotoGallery';
-import Events from './components/Events';
-import Construction from './components/Construction';
-import Support from './components/Support';
 import Footer from './components/Footer';
+import { findRoute, crumbsFor } from './routes';
 
-function App() {
+export default function App({ path }: { path: string }) {
+  const route = findRoute(path);
+
+  // In production the <head> is pre-rendered; this keeps the tab title right during `npm run dev`.
+  useEffect(() => {
+    if (document.title !== route.title) document.title = route.title;
+  }, [route]);
+
   return (
     <div className="min-h-screen">
-      <Navbar />
-      <Hero />
-      <About />
-      <Branches />
-      <Achievements />
-      <PhotoGallery />
-      <Events />
-      <Construction />
-      <Support />
+      <Navbar path={route.path} />
+      <main id="main" data-route={route.path}>{route.render(crumbsFor(route))}</main>
       <Footer />
     </div>
   );
 }
-
-export default App;
