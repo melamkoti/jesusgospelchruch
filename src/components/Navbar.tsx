@@ -8,7 +8,6 @@ const links = [
   { href: '#achievements', label: 'Achievements' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#events', label: 'Events' },
-  { href: '#construction', label: 'Construction' },
   { href: '#contact', label: 'Contact' },
 ];
 

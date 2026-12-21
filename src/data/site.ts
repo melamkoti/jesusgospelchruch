@@ -1,8 +1,8 @@
-import NewYear from '../assets/gallery/new-year-celebration.jpg';
-import ChristmasStage from '../assets/gallery/christmas-stage.jpg';
-import Hut1 from '../assets/gallery/tabernacle-hut-1.jpg';
-import Hut2 from '../assets/gallery/tabernacle-hut-2.jpg';
-import FeastPoster from '../assets/gallery/parnasalala-panduga-2026.jpg';
+const NewYear = '/images/celebrations/new-year-bonfire-celebration.jpg';
+const ChristmasStage = '/images/celebrations/christmas-new-year-stage.jpg';
+const Hut1 = '/images/celebrations/feast-of-tabernacles-prayer-hut.jpg';
+const Hut2 = '/images/celebrations/feast-of-tabernacles-prayer-hut-cross.jpg';
+const FeastPoster = '/images/celebrations/feast-of-tabernacles-2026-poster.jpg';
 
 /* ------------------------------------------------------------------ */
 /* Contact                                                              */
@@ -29,12 +29,12 @@ export type Photo = {
   caption?: string;
 };
 
-/** A photo optimised into public/images/<folder>/<name>.jpg (+ thumb/). */
+/** A photo in public/images/<folder>/<name>.jpg (also used as its thumbnail). */
 const img = (path: string, title: string, caption?: string): Photo => {
   const [folder, name] = path.split('/');
   return {
     src: `/images/${folder}/${name}.jpg`,
-    thumb: `/images/${folder}/thumb/${name}.jpg`,
+    thumb: `/images/${folder}/${name}.jpg`,
     title,
     caption,
   };
@@ -155,65 +155,65 @@ export type Milestone = {
 };
 
 const bthPhotos = [
-  img('achievements/bth-certificate-bishop', 'Bachelor of Theology certificate', 'Peram Sundararao · conferred 20 Nov 2024'),
-  img('achievements/bth-certificate-mery', 'Bachelor of Theology certificate', 'Peram Mery · conferred 20 Nov 2024'),
-  img('achievements/bth-1', 'B.Th graduation day', 'Daniel Blessing International Bible College'),
-  img('achievements/bth-2', 'B.Th graduation day', 'Daniel Blessing International Bible College'),
-  img('achievements/bth-3', 'Graduates on stage', 'Daniel Blessing International Bible College'),
-  img('achievements/bth-4', 'Graduation celebration', 'Daniel Blessing International Bible College'),
-  img('achievements/bth-5', 'Felicitating the graduates', 'Daniel Blessing International Bible College'),
-  img('achievements/bth-6', 'Felicitating the graduates', 'Daniel Blessing International Bible College'),
-  img('achievements/bth-7', 'Receiving the degree', 'Daniel Blessing International Bible College'),
+  img('achievements/bachelor-of-theology-certificate-peram-sundara-rao', 'Bachelor of Theology certificate', 'Peram Sundararao · conferred 20 Nov 2024'),
+  img('achievements/bachelor-of-theology-certificate-peram-mery', 'Bachelor of Theology certificate', 'Peram Mery · conferred 20 Nov 2024'),
+  img('achievements/bachelor-of-theology-graduation-1', 'B.Th graduation day', 'Daniel Blessing International Bible College'),
+  img('achievements/bachelor-of-theology-graduation-2', 'B.Th graduation day', 'Daniel Blessing International Bible College'),
+  img('achievements/bachelor-of-theology-graduation-3', 'Graduates on stage', 'Daniel Blessing International Bible College'),
+  img('achievements/bachelor-of-theology-graduation-4', 'Graduation celebration', 'Daniel Blessing International Bible College'),
+  img('achievements/bachelor-of-theology-graduation-5', 'Felicitating the graduates', 'Daniel Blessing International Bible College'),
+  img('achievements/bachelor-of-theology-graduation-6', 'Felicitating the graduates', 'Daniel Blessing International Bible College'),
+  img('achievements/bachelor-of-theology-graduation-7', 'Receiving the degree', 'Daniel Blessing International Bible College'),
 ];
 
 const dipPhotos = [
-  img('achievements/dipcs-certificate', 'Diploma of Christian Studies (Dip CS)', 'Church of the Cross Theological College · 16 Nov 2024'),
-  img('achievements/dipcs-1', 'Graduation day', 'Church of the Cross Theological College'),
-  img('achievements/dipcs-2', 'Graduation day', 'Church of the Cross Theological College'),
-  img('achievements/dipcs-3', 'With family at the graduation', 'Church of the Cross Theological College'),
-  img('achievements/dipcs-4', 'Receiving the diploma', 'BCS & Diploma Graduation Ceremony'),
-  img('achievements/dipcs-5', 'Graduation ceremony', 'Church of the Cross Theological College'),
+  img('achievements/diploma-of-christian-studies-certificate', 'Diploma of Christian Studies (Dip CS)', 'Church of the Cross Theological College · 16 Nov 2024'),
+  img('achievements/diploma-christian-studies-graduation-1', 'Graduation day', 'Church of the Cross Theological College'),
+  img('achievements/diploma-christian-studies-graduation-2', 'Graduation day', 'Church of the Cross Theological College'),
+  img('achievements/diploma-christian-studies-graduation-3', 'With family at the graduation', 'Church of the Cross Theological College'),
+  img('achievements/diploma-christian-studies-graduation-4', 'Receiving the diploma', 'BCS & Diploma Graduation Ceremony'),
+  img('achievements/diploma-christian-studies-graduation-5', 'Graduation ceremony', 'Church of the Cross Theological College'),
 ];
 
 const consecrationPhotos = [
-  img('achievements/consecration-certificate', 'Certificate of Bishop Consecration', 'Global Evangelical Mission Council · 04 Dec 2023'),
+  img('achievements/bishop-consecration-certificate-2023', 'Certificate of Bishop Consecration', 'Global Evangelical Mission Council · 04 Dec 2023'),
 ];
 
 const apbcPhotos = [
-  img('achievements/apbc-honour', 'Honoured at the AP Bishops Council', 'Palnadu District get-together meet'),
-  img('achievements/apbc-meet-5', 'Felicitation', 'AP Bishops Council, Palnadu District · 8 Jul 2025'),
-  img('achievements/apbc-meet-2', 'Felicitation', 'AP Bishops Council, Palnadu District'),
-  img('achievements/apbc-meet-3', 'Felicitation', 'AP Bishops Council, Palnadu District'),
-  img('achievements/apbc-meet-4', 'With fellow ministers', 'AP Bishops Council, Palnadu District'),
-  img('achievements/apbc-meet-1', 'With fellow ministers', 'AP Bishops Council get-together meet'),
-  img('achievements/apbc-meet-6', 'With fellow ministers', 'AP Bishops Council get-together meet'),
-  img('achievements/apbc-meet-7', 'Bishops of Palnadu District', 'Get-together meet'),
-  img('achievements/apbc-meet-8', 'Bishops of Palnadu District', 'Get-together meet'),
-  img('achievements/apbc-meet-9', 'Prayer at the meet', 'AP Bishops Council'),
+  img('achievements/ap-bishops-council-felicitation', 'Honoured at the AP Bishops Council', 'Palnadu District get-together meet'),
+  img('achievements/ap-bishops-council-meet-5', 'Felicitation', 'AP Bishops Council, Palnadu District · 8 Jul 2025'),
+  img('achievements/ap-bishops-council-meet-2', 'Felicitation', 'AP Bishops Council, Palnadu District'),
+  img('achievements/ap-bishops-council-meet-3', 'Felicitation', 'AP Bishops Council, Palnadu District'),
+  img('achievements/ap-bishops-council-meet-4', 'With fellow ministers', 'AP Bishops Council, Palnadu District'),
+  img('achievements/ap-bishops-council-meet-1', 'With fellow ministers', 'AP Bishops Council get-together meet'),
+  img('achievements/ap-bishops-council-meet-6', 'With fellow ministers', 'AP Bishops Council get-together meet'),
+  img('achievements/ap-bishops-council-meet-7', 'Bishops of Palnadu District', 'Get-together meet'),
+  img('achievements/ap-bishops-council-meet-8', 'Bishops of Palnadu District', 'Get-together meet'),
+  img('achievements/ap-bishops-council-meet-9', 'Prayer at the meet', 'AP Bishops Council'),
 ];
 
 const apupfPhotos = [
-  img('achievements/apupf-id-card', 'AP State Vice President', 'Andhra Pradesh United Pastor’s Fellowship · Reg. No. 366/2025'),
-  img('achievements/apupf-launch', 'Launch of the fellowship logo', 'Andhra Pradesh United Pastor’s Fellowship'),
+  img('achievements/ap-united-pastors-fellowship-vice-president', 'AP State Vice President', 'Andhra Pradesh United Pastor’s Fellowship · Reg. No. 366/2025'),
+  img('achievements/ap-united-pastors-fellowship-logo-launch', 'Launch of the fellowship logo', 'Andhra Pradesh United Pastor’s Fellowship'),
 ];
 
 const newsPhotos = [
-  img('news/news-tabernacles-1', 'Three-day Feast of Tabernacles', 'Navajyothi News · Machavaram'),
-  img('news/news-tabernacles-2', 'Special report on the Feast of Tabernacles', 'Surya News · Machavaram'),
-  img('news/news-tabernacles-3', 'Three-day Feast of Tabernacles', 'Press coverage · Machavaram'),
+  img('news/feast-of-tabernacles-navajyothi-news', 'Three-day Feast of Tabernacles', 'Navajyothi News · Machavaram'),
+  img('news/feast-of-tabernacles-surya-news', 'Special report on the Feast of Tabernacles', 'Surya News · Machavaram'),
+  img('news/feast-of-tabernacles-press-report', 'Three-day Feast of Tabernacles', 'Press coverage · Machavaram'),
 ];
 
 const awardPhotos = [
-  img('achievements/award-1', 'Award of appreciation', 'Honoured for his service in the ministry'),
-  img('achievements/award-2', 'Award of appreciation', 'With fellow ministers'),
-  img('achievements/award-3', 'Award of appreciation', 'Honoured for his service in the ministry'),
-  img('achievements/award-4', 'Award of appreciation', 'With fellow ministers'),
-  img('achievements/honour-ceremony', 'Honour ceremony', 'Receiving a certificate of honour'),
+  img('achievements/award-of-appreciation-1', 'Award of appreciation', 'Honoured for his service in the ministry'),
+  img('achievements/award-of-appreciation-2', 'Award of appreciation', 'With fellow ministers'),
+  img('achievements/award-of-appreciation-3', 'Award of appreciation', 'Honoured for his service in the ministry'),
+  img('achievements/award-of-appreciation-4', 'Award of appreciation', 'With fellow ministers'),
+  img('achievements/certificate-of-honour-ceremony', 'Honour ceremony', 'Receiving a certificate of honour'),
 ];
 
 const outreachPhotos = [
-  img('achievements/skill-development', 'Skill Development Program (Rural Youth)', 'Philoxenia Gospel Society · Machavaram'),
-  img('achievements/pinnelli-gospel-meeting', 'Gospel meeting at Pinnelli', 'Organised by Jesus Gospel Church'),
+  img('achievements/skill-development-program-rural-youth', 'Skill Development Program (Rural Youth)', 'Philoxenia Gospel Society · Machavaram'),
+  img('achievements/gospel-meeting-pinnelli', 'Gospel meeting at Pinnelli', 'Organised by Jesus Gospel Church'),
 ];
 
 export const milestones: Milestone[] = [
@@ -288,32 +288,32 @@ export const milestones: Milestone[] = [
 /* ------------------------------------------------------------------ */
 
 export const constructionPhotos: Photo[] = [
-  img('construction/construction-01', 'Materials arrive on site'),
-  img('construction/construction-08', 'Sand and aggregate for the slab'),
-  img('construction/construction-02', 'Concrete mixer at work'),
-  img('construction/construction-03', 'Lifting concrete to the roof'),
-  img('construction/construction-04', 'Roof reinforcement in place'),
-  img('construction/construction-05', 'Pouring the roof slab'),
-  img('construction/construction-06', 'Workers spreading concrete'),
-  img('construction/construction-09', 'Steel laid across the full roof'),
-  img('construction/construction-12', 'Roof slab from above'),
-  img('construction/construction-10', 'Slab nearly complete'),
-  img('construction/construction-11', 'Finishing the roof surface'),
-  img('construction/construction-13', 'Fresh concrete on the roof'),
-  img('construction/construction-07', 'View from the new roof'),
+  img('construction/church-construction-roof-slab-01', 'Materials arrive on site'),
+  img('construction/church-construction-roof-slab-08', 'Sand and aggregate for the slab'),
+  img('construction/church-construction-roof-slab-02', 'Concrete mixer at work'),
+  img('construction/church-construction-roof-slab-03', 'Lifting concrete to the roof'),
+  img('construction/church-construction-roof-slab-04', 'Roof reinforcement in place'),
+  img('construction/church-construction-roof-slab-05', 'Pouring the roof slab'),
+  img('construction/church-construction-roof-slab-06', 'Workers spreading concrete'),
+  img('construction/church-construction-roof-slab-09', 'Steel laid across the full roof'),
+  img('construction/church-construction-roof-slab-12', 'Roof slab from above'),
+  img('construction/church-construction-roof-slab-10', 'Slab nearly complete'),
+  img('construction/church-construction-roof-slab-11', 'Finishing the roof surface'),
+  img('construction/church-construction-roof-slab-13', 'Fresh concrete on the roof'),
+  img('construction/church-construction-roof-slab-07', 'View from the new roof'),
 ];
 
 export type Video = { src: string; title: string };
 
 export const constructionVideos: Video[] = [
-  { src: '/videos/construction-1.mp4', title: 'Roof slab work in progress' },
-  { src: '/videos/construction-2.mp4', title: 'On the construction site' },
-  { src: '/videos/construction-3.mp4', title: 'Roof concreting' },
+  { src: '/videos/church-construction-roof-slab-1.mp4', title: 'Roof slab work in progress' },
+  { src: '/videos/church-construction-roof-slab-2.mp4', title: 'On the construction site' },
+  { src: '/videos/church-construction-roof-slab-3.mp4', title: 'Roof concreting' },
 ];
 
 export const otherVideos: Video[] = [
-  { src: '/videos/worship-service.mp4', title: 'Sunday worship service' },
-  { src: '/videos/ministry-highlights.mp4', title: 'Ministry highlights' },
+  { src: '/videos/sunday-worship-service-jesus-gospel-church.mp4', title: 'Sunday worship service' },
+  { src: '/videos/candlelight-worship-service.mp4', title: 'Ministry highlights' },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -327,12 +327,12 @@ export const galleryCategories: GalleryCategory[] = [
     id: 'worship',
     label: 'Worship',
     photos: [
-      img('worship/worship-service', 'Sunday worship service', 'Jesus Gospel Church'),
-      img('worship/sermon', 'Preaching the Word'),
-      img('worship/beatitudes-message', 'The Beatitudes', 'A special message with placards'),
-      img('worship/choir', 'Praise and worship'),
-      img('worship/special-song', 'Special song'),
-      img('worship/congregation', 'The congregation in prayer'),
+      img('worship/sunday-worship-service-jesus-gospel-church', 'Sunday worship service', 'Jesus Gospel Church'),
+      img('worship/pastor-preaching-sunday-sermon', 'Preaching the Word'),
+      img('worship/beatitudes-scripture-placards-telugu', 'The Beatitudes', 'A special message with placards'),
+      img('worship/praise-and-worship-team', 'Praise and worship'),
+      img('worship/special-song-sisters', 'Special song'),
+      img('worship/congregation-in-prayer', 'The congregation in prayer'),
     ],
   },
   {
@@ -340,8 +340,8 @@ export const galleryCategories: GalleryCategory[] = [
     label: 'Celebrations',
     photos: [
       asset(FeastPoster, 'Parnasalala Panduga 2026', 'పర్ణశాలల పండుగ · Nov 10–12, Akurajupalli, Machavaram'),
-      img('celebrations/christmas-stage-2026', 'Christmas stage', 'క్రిస్మస్ celebrations'),
-      img('celebrations/christmas-celebration', 'Christmas celebration', 'With the church family'),
+      img('celebrations/christmas-celebration-stage-decoration', 'Christmas stage', 'క్రిస్మస్ celebrations'),
+      img('celebrations/christmas-celebration-church-family', 'Christmas celebration', 'With the church family'),
       asset(Hut1, 'Feast of Tabernacles', 'Decorated prayer hut (పర్ణశాల)'),
       asset(NewYear, 'New Year celebrations', 'Bonfire night with Jesus Gospel Church'),
       asset(ChristmasStage, 'Christmas & New Year', 'Stage decorated for the celebration service'),
@@ -352,35 +352,35 @@ export const galleryCategories: GalleryCategory[] = [
     id: 'youth',
     label: 'Youth',
     photos: [
-      img('youth/youth-fellowship-1', 'Youth fellowship'),
-      img('youth/youth-with-bishop-1', 'Youth fellowship with the pastors'),
-      img('youth/youth-fellowship-2', 'Youth fellowship'),
-      img('youth/youth-with-bishop-2', 'Youth fellowship with the pastors'),
+      img('youth/youth-fellowship-group-photo', 'Youth fellowship'),
+      img('youth/youth-fellowship-with-pastors', 'Youth fellowship with the pastors'),
+      img('youth/youth-fellowship-celebration', 'Youth fellowship'),
+      img('youth/youth-fellowship-with-pastors-2', 'Youth fellowship with the pastors'),
     ],
   },
   {
     id: 'fellowship',
     label: 'Fellowship',
     photos: [
-      img('fellowship/fellowship-night-1', 'Fellowship night'),
-      img('fellowship/womens-meeting-1', "Women's meeting"),
-      img('fellowship/prize-distribution-1', 'Prize distribution'),
-      img('fellowship/sunday-school-group', 'Church family'),
-      img('fellowship/womens-meeting-2', "Women's meeting"),
-      img('fellowship/prize-distribution-2', 'Prize distribution'),
-      img('fellowship/fellowship-night-2', 'Fellowship night'),
-      img('fellowship/womens-meeting-3', "Women's meeting"),
+      img('fellowship/church-fellowship-night', 'Fellowship night'),
+      img('fellowship/womens-fellowship-meeting', "Women's meeting"),
+      img('fellowship/church-prize-distribution', 'Prize distribution'),
+      img('fellowship/church-family-gathering', 'Church family'),
+      img('fellowship/womens-fellowship-meeting-2', "Women's meeting"),
+      img('fellowship/church-prize-distribution-2', 'Prize distribution'),
+      img('fellowship/church-fellowship-night-2', 'Fellowship night'),
+      img('fellowship/womens-fellowship-meeting-3', "Women's meeting"),
     ],
   },
   {
     id: 'meetings',
     label: 'Pastors’ Meetings',
     photos: [
-      img('meetings/pastors-seminar-3', 'Pastors’ fellowship', 'With Joshua Ministries – India'),
-      img('meetings/pastors-seminar-1', 'Pastors’ seminar'),
-      img('meetings/pastors-seminar-2', 'Exchanging greetings'),
-      img('meetings/pastors-seminar-4', 'Pastors’ seminar'),
-      img('meetings/pastors-seminar-5', 'Pastors’ seminar'),
+      img('meetings/pastors-fellowship-joshua-ministries', 'Pastors’ fellowship', 'With Joshua Ministries – India'),
+      img('meetings/pastors-seminar-classroom', 'Pastors’ seminar'),
+      img('meetings/pastors-seminar-greetings', 'Exchanging greetings'),
+      img('meetings/pastors-seminar-speaker', 'Pastors’ seminar'),
+      img('meetings/pastors-seminar-session', 'Pastors’ seminar'),
     ],
   },
   {
@@ -400,11 +400,11 @@ export const galleryCategories: GalleryCategory[] = [
 /* ------------------------------------------------------------------ */
 
 export const resources = [
-  img('resources/calendar-2027-a', '2027 Church Calendar', 'ఆశీర్వాదము · Blessings'),
-  img('resources/calendar-2027-b', '2027 Church Calendar', 'నీవే మార్గం · You are the way'),
-  img('resources/shanti-geethalu', 'Shanti Geethalu', 'శాంతి గీతాలు · Church song book'),
+  img('resources/jesus-gospel-church-calendar-2027-blessings', '2027 Church Calendar', 'ఆశీర్వాదము · Blessings'),
+  img('resources/jesus-gospel-church-calendar-2027-you-are-the-way', '2027 Church Calendar', 'నీవే మార్గం · You are the way'),
+  img('resources/shanti-geethalu-song-book', 'Shanti Geethalu', 'శాంతి గీతాలు · Church song book'),
 ];
 
-export const churchBanner = img('resources/church-banner', 'Jesus Gospel Church, Machavaram');
-export const phonepeQr = '/images/support/phonepe-qr.jpg';
+export const churchBanner = img('resources/jesus-gospel-church-machavaram-banner', 'Jesus Gospel Church, Machavaram');
+export const phonepeQr = '/images/support/upi-qr-code-peram-sundara-rao.jpg';
 export const bishopPortrait = '/images/bishop/bishop-peram-sundara-rao.png';

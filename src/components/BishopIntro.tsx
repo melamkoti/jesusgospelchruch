@@ -1,5 +1,5 @@
 import { Award, BookOpen, Phone, Users, MessageCircle } from 'lucide-react';
-import AssociatePastor from '../assets/associate-pastor.jpg';
+const AssociatePastor = '/images/bishop/rev-peram-mery-associate-pastor.jpg';
 import SectionHeading from './SectionHeading';
 import { bishopPortrait, contact, tel } from '../data/site';
 
@@ -9,7 +9,7 @@ const highlights = [
   { icon: Users, text: 'AP State Vice President · AP United Pastor’s Fellowship' },
 ];
 
-export default function About() {
+export default function BishopIntro() {
   return (
     <section id="about" className="relative py-20 bg-white overflow-hidden">
       <div className="absolute -right-40 top-20 h-[30rem] w-[30rem] rounded-full bg-pink-100/70 blur-3xl" />
